@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int burst(int nums[], int left, int right) {
+    if (left > right) return 0;
+    if (left == right) return 0;
+    
+    int max_coins = 0;
+    for (int i = left; i <= right; i++) {
+        int coins = nums[left-1] * nums[i] * nums[right+1];
+        int remaining = burst(nums, left, i-1) + 
+                       burst(nums, i+1, right);
+        if (coins + remaining > max_coins)
+            max_coins = coins + remaining;
+    }
+    return max_coins;}
+
+int maxCoins(int nums[], int n) {
+    int balloons[n+2];
+    balloons[0] = 1;
+    for(int i=0; i<n; i++) balloons[i+1] = nums[i];
+    balloons[n+1] = 1;
+    return burst(balloons, 1, n);
+}
+
+int main() {
+    int nums[] = {3,1,5,8};
+    printf("Maximum coins: %d\n", maxCoins(nums, 4));
+    return 0;
+}
